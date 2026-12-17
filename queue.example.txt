@@ -1,0 +1,3 @@
+# One video per line:  URL | your tweaks (optional)
+# Copy to queue.txt, then: nohup scripts/overnight.sh queue.txt &
+https://youtu.be/yqSij8t4kKQ | Keep the full story. Add a short reflection at the end on humility in everyday life.

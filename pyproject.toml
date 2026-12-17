@@ -1,0 +1,40 @@
+[project]
+name = "katha-studio"
+version = "0.1.0"
+description = "Turn a script into a narrated, illustrated YouTube video with consistent characters and voice."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=3.0",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "typer>=0.12",
+    "pyyaml>=6.0",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+# Free on-device generation (Apple Silicon): Kokoro voice + FLUX.2-klein images.
+# Kokoro also needs: brew install espeak-ng
+local = ["kokoro-onnx>=0.4", "mflux>=0.20", "numpy"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+katha = "katha.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/katha"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
